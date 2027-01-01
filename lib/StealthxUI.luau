@@ -1868,7 +1868,9 @@ local StealthxUI={Version="2.0.0",ChatProtocol=2,Windows={},}local genv=_G do if
  }
 local sheets = {"rbxassetid://136111683851629","rbxassetid://135883070486325"}
 local function applyLucide(img, name)
-    local rect = LucideSprites[name] or LucideSprites[string.lower(name):gsub("^lucide%-", "")]
+    local key = string.lower(name):gsub("^%s+", ""):gsub("%s+$", ""):gsub("_", "-"):gsub("^lucide%-", "")
+    if key == "filter" then key = "funnel" end
+    local rect = LucideSprites[key]
     if not rect then
         warn("[StealthxUI] Unknown Lucide icon", name)
         img.Image = ""
